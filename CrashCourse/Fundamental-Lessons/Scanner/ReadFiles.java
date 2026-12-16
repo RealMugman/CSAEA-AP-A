@@ -48,4 +48,52 @@ public class ReadFiles {
         s.close();
         return found; 
     }
+    public static int countLines(String filename) throws IOException{
+        Scanner s = new Scanner(new File(filename));
+        int count = 0;
+
+        while(s.hasNext()) {
+            s.nextLine(); // reads line and doesn't return anything.
+            count++;
+        }
+        s.close();
+        System.out.println(count);
+        return count;
+    }
+    public static int countTokens(String filename) throws IOException{
+        Scanner s = new Scanner(new File(filename));
+        int count = 0;
+
+        while(s.hasNext()) {
+            s.next(); // reads Tokens and moves cursor. 
+            count++;
+        }
+        s.close();
+        System.out.println(count);
+        return count;
+    }
+    public static int countTokensLongerThan(String filename, int minLength) throws IOException{
+        Scanner s = new Scanner(new File(filename));
+        int count = 0;
+
+        while(s.hasNext()) {
+            String token = s.next(); 
+            if (token.length() > minLength) {
+                count++;
+            }
+         s.close();
+        System.out.println(count);
+        return count;
+    }
+    }
+    /* ===== CHECKPOINT 3: Max Tracking =====
+     * CHALLENGE:
+     * Write topStudent(String filename) that returns the NAME of the highest score.
+     * Example: [Ada 92, Grace 88, Alan 75, Katherine 97]  ->  "Katherine"
+     * Tools:   next(), nextInt(), max tracking, a variable to remember the best name
+     * 
+    */
+   public static Sring topStudent(String filename) throws IOException{
+    Scanner s = new Scanner(new File(filename));
+   }
 }
