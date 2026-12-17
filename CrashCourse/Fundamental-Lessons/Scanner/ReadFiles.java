@@ -145,8 +145,23 @@ public class ReadFiles {
     System.out.println((double) sum / scores.size());
     
    }
-   public static boolean passing(String filename, int cutoff) throws IOException{
+   public static ArrayList<String> passing(String filename, int cutoff) throws IOException{
     Scanner s = new Scanner(new File(filename));
+    ArrayList<String> passed = new ArrayList<>();
+
+    while (s.hasNext()) {
+        String line = s.nextLine();
+        String[] part = line.split(" ");
+        String name = part[0];
+        int score = Integer.parseInt(part[1]);
+
+        if ( score > cutoff) {
+            passed.add(name);
+        }
+       }
+    s.close();
+    System.out.println(passed);
+    return passed;
    }
 
 }
