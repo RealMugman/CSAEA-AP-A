@@ -83,9 +83,11 @@ public class ReadFiles {
             }
          s.close();
         System.out.println(count);
-        return count;
+        
     }
+    return count;
     }
+
     /* ===== CHECKPOINT 3: Max Tracking =====
      * CHALLENGE:
      * Write topStudent(String filename) that returns the NAME of the highest score.
@@ -93,7 +95,58 @@ public class ReadFiles {
      * Tools:   next(), nextInt(), max tracking, a variable to remember the best name
      * 
     */
-   public static Sring topStudent(String filename) throws IOException{
+   public static String topStudent(String filename) throws IOException{
+    Scanner s = new Scanner(new File(filename));
+    String best = "";
+    int max = Integer.MIN_VALUE;
+    while (s.hasNext()) {
+        String name = s.next();
+        int score = s.nextInt();
+        if(score > max) {
+            max = score;
+            best = name;
+        }
+    }
+    s.close();
+    return best;
+   }
+   public static void printRecords(String filename) throws IOException{
+    Scanner s = new Scanner(new File(filename));
+
+    while (s.hasNext()) {
+        String line = s.nextLine();
+        String[] parts = line.split(" ");
+
+        String name = parts[0];
+        int score = Integer.parseInt(parts[1]);
+        System.out.println(name + " -> " + score + 3 + " with Curve");
+    }
+    s.close();
+   }
+   public static ArrayList<Integer> readScores(String filename) throws IOException {
+    Scanner s = new Scanner(new File(filename));
+
+        ArrayList<Integer> scores = new ArrayList<>();
+
+    while (s.hasNext()) {
+        s.next();
+        scores.add(s.nextInt());
+    }
+    s.close();
+    System.out.println(scores);
+    return scores;
+   }
+   public static double averageScore(ArrayList<Integer> scores) {
+    int sum = 0;
+
+    for (int score : scores) {
+        sum += scores;
+    }
+    System.out.println((double) sum / scores.size());
+    
+   }
+   public static boolean passing(String filename, int cutoff) throws IOException{
     Scanner s = new Scanner(new File(filename));
    }
+
 }
