@@ -145,24 +145,24 @@ public static String topStudent(String filename) throws IOException{
 //     System.out.println((double) sum / scores.size());
     
 //    }
-//    public static ArrayList<String> passing(String filename, int cutoff) throws IOException{
-//     Scanner s = new Scanner(new File(filename));
-//     ArrayList<String> passed = new ArrayList<>();
+   public static ArrayList<String> passing(String filename, int cutoff) throws IOException{
+    Scanner s = new Scanner(new File(filename));
+    ArrayList<String> passed = new ArrayList<>();
 
-//     while (s.hasNext()) {
-//         String line = s.nextLine();
-//         String[] part = line.split(" ");
-//         String name = part[0];
-//         int score = Integer.parseInt(part[1]);
+    while (s.hasNext()) {
+        String line = s.nextLine();
+        String[] part = line.split(" ");
+        String name = part[0];
+        int score = Integer.parseInt(part[1]);
 
-//         if ( score >= cutoff) {
-//             passed.add(name);
-//         }
-//        }
-//     s.close();
-//     System.out.println(passed);
-//     return passed;
-//    }
+        if ( score >= cutoff) {
+            passed.add(name);
+        }
+       }
+    s.close();
+    System.out.println(passed);
+    return passed;
+   }
    public static double receiptTotal(String filename) throws IOException {
     Scanner s = new Scanner(new File(filename));
     double total = 0.0;
@@ -177,6 +177,29 @@ public static String topStudent(String filename) throws IOException{
     s.close();
     System.out.println("Total = " + total);
     return total;
+   }
+
+   public static ArrayList<String> deadParts(String filename, String category) throws IOException {
+    Scanner s = new Scanner(new File(filename));
+    ArrayList<String> parts = new ArrayList<>();
+
+    while (s.hasNext()) {
+        String item = s.next();
+        String type = s.next();
+        boolean status = s.nextBoolean();
+
+        if (status = true) {
+            System.out.println(item + " [ " + type + " ] " + "ok");
+        }
+        else {
+            System.out.println(item + " [ " + type + " ] " + "Dead");
+            parts.add(item);
+        }
+    }
+
+    s.close();
+    System.out.println(parts);
+    return parts;
    }
 
 }

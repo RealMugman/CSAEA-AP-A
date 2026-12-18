@@ -15,6 +15,7 @@ public class ReadFilesTester {
 
         // ReadFiles.averageScore(scores);
         ReadFiles.receiptTotal("microcenter.txt");
+        ReadFiles.deadParts("bench.txt", "motor");
 
     }
 }
