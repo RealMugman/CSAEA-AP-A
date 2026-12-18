@@ -7,13 +7,14 @@ public class ReadFilesTester {
 
         // ReadFiles.fileContains("lorem.txt", "dolore");
 
-        ReadFiles.countLines("grades.txt");
-        ReadFiles.countTokens("lorem.txt");
-        ReadFiles.countTokensLongerThan("lorem.txt", 3);
+        // ReadFiles.countLines("grades.txt");
+        // ReadFiles.countTokens("lorem.txt");
+        // ReadFiles.countTokensLongerThan("lorem.txt", 3);
         
-        ArrayList<Integer> scores = ReadFiles.readScores("grades.txt");
+        // ArrayList<Integer> scores = ReadFiles.readScores("grades.txt");
 
-        ReadFiles.averageScore(scores);
+        // ReadFiles.averageScore(scores);
+        ReadFiles.receiptTotal("microcenter.txt");
 
     }
 }

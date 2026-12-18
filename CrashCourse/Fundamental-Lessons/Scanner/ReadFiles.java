@@ -95,7 +95,7 @@ public class ReadFiles {
      * Tools:   next(), nextInt(), max tracking, a variable to remember the best name
      * 
     */
-   public static String topStudent(String filename) throws IOException{
+public static String topStudent(String filename) throws IOException{
     Scanner s = new Scanner(new File(filename));
     String best = "";
     int max = Integer.MIN_VALUE;
@@ -136,32 +136,47 @@ public class ReadFiles {
     System.out.println(scores);
     return scores;
    }
-   public static double averageScore(ArrayList<Integer> scores) {
-    int sum = 0;
+//    public static double averageScore(ArrayList<Integer> scores) {
+//     int sum = 0;
 
-    for (int score : scores) {
-        sum += scores;
-    }
-    System.out.println((double) sum / scores.size());
+//     for (int score : scores) {
+//         sum += scores;
+//     }
+//     System.out.println((double) sum / scores.size());
     
-   }
-   public static ArrayList<String> passing(String filename, int cutoff) throws IOException{
+//    }
+//    public static ArrayList<String> passing(String filename, int cutoff) throws IOException{
+//     Scanner s = new Scanner(new File(filename));
+//     ArrayList<String> passed = new ArrayList<>();
+
+//     while (s.hasNext()) {
+//         String line = s.nextLine();
+//         String[] part = line.split(" ");
+//         String name = part[0];
+//         int score = Integer.parseInt(part[1]);
+
+//         if ( score >= cutoff) {
+//             passed.add(name);
+//         }
+//        }
+//     s.close();
+//     System.out.println(passed);
+//     return passed;
+//    }
+   public static double receiptTotal(String filename) throws IOException {
     Scanner s = new Scanner(new File(filename));
-    ArrayList<String> passed = new ArrayList<>();
+    double total = 0.0;
 
     while (s.hasNext()) {
-        String line = s.nextLine();
-        String[] part = line.split(" ");
-        String name = part[0];
-        int score = Integer.parseInt(part[1]);
-
-        if ( score > cutoff) {
-            passed.add(name);
-        }
-       }
+        String item = s.next();
+        double cost = s.nextDouble();
+        int quant = s.nextInt();
+        
+        total += (quant * cost);
+    }
     s.close();
-    System.out.println(passed);
-    return passed;
+    System.out.println("Total = " + total);
+    return total;
    }
 
 }
